@@ -10,6 +10,12 @@ Everything runs locally: a `llama` server for the LLM and a
 APIs that `app.py` calls directly (OpenAI-compatible for the LLM, WebUI
 (`sdapi`)-compatible for image generation).
 
+## Demo
+
+<video src="demo.webm" controls width="600"></video>
+
+(If your viewer doesn't render inline video, see [`demo.webm`](demo.webm) directly.)
+
 ## How it works
 
 1. `app.py` (Streamlit chat UI) takes a location from the user.
