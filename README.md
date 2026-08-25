@@ -84,12 +84,12 @@ first — so the image itself stays small and doesn't need rebuilding when
 models change.
 
 ```bash
-docker build -t bouquet .
+docker build -t llm-garden .
 docker run --rm -p 8501:8501 --device /dev/dri:/dev/dri \
     -v "$(pwd)/models:/app/models" \
     -v "$(pwd)/sdcpp-bin:/app/sdcpp-bin" \
     -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
-    bouquet
+    llm-garden
 ```
 
 `--device /dev/dri` passes the GPU through for Vulkan; drop it to fall
