@@ -85,6 +85,21 @@ back to (much slower) CPU rendering. Open http://localhost:8501.
 
 ## Notes
 
-- `sd-server` runs on Vulkan (tested on an AMD Radeon RX 6600 XT), roughly
-  10s/iteration and 3-4 minutes per 512x512 image at the default 20 steps.
-  RDNA2 has no matrix cores, so this is compute-bound, not a bug.
+- The image model is [SD-Turbo](https://huggingface.co/stabilityai/sd-turbo)
+  (GGUF build from `gpustack/stable-diffusion-v2-1-turbo-GGUF`), a distilled
+  SD 2.1 that needs only 1 sampling step instead of SD1.5's usual 20 — see
+  `start_sd.sh`'s `--steps 1 --cfg-scale 1`. Use `--cfg-scale 1`, not `0`:
+  in stable-diffusion.cpp, `1` is what disables extra guidance while still
+  using the prompt (`pred_cond`); `0` discards the prompt entirely
+  (`pred_uncond`).
+- Its license (Stability AI Community License) is non-commercial/research
+  use only — fine for local/personal use, not for anything sold or hosted
+  commercially.
+- `sd-server` runs on Vulkan (tested on an AMD Radeon RX 6600 XT). Measured
+  end-to-end: ~35s per 512x512 image at steady state (1s condition + ~4s
+  sampling + ~30s VAE decode — decode no longer amortizes over many steps,
+  so it now dominates), versus 3-4 minutes on the previous SD1.5/20-step
+  setup. The *first* request after `sd-server` starts is much slower
+  (several minutes) while Vulkan compiles and caches its shader pipelines;
+  that cost doesn't recur on later requests. RDNA2 has no matrix cores, so
+  this is compute-bound, not a bug.

@@ -10,8 +10,8 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SDCPP_RELEASE="https://github.com/leejet/stable-diffusion.cpp/releases/download/master-827-97d2990/sd-master-97d2990-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip"
-SD_MODEL_REPO="second-state/stable-diffusion-v1-5-GGUF"
-SD_MODEL_FILE="stable-diffusion-v1-5-pruned-emaonly-Q8_0.gguf"
+SD_MODEL_REPO="gpustack/stable-diffusion-v2-1-turbo-GGUF"
+SD_MODEL_FILE="stable-diffusion-v2-1-turbo-Q8_0.gguf"
 
 if [ -x "$DIR/sdcpp-bin/sd-server" ]; then
   echo "sdcpp-bin/sd-server already present, skipping."
