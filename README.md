@@ -1,8 +1,8 @@
-# Bouquet Generator
+# Garden Generator
 
 A tiny Streamlit app that, given a place, asks a local LLM for flowers native
-to that region and then renders a bouquet illustration with a local
-Stable Diffusion server.
+to that region plus its terrain and weather, then renders a garden scene with
+a local Stable Diffusion server.
 
 Everything runs locally: a `llama` server for the LLM and a
 `stable-diffusion.cpp` server for image generation, both served over
@@ -12,9 +12,11 @@ OpenAI-compatible HTTP APIs that `app.py` calls directly.
 
 1. `app.py` (Streamlit UI) takes a location from the user.
 2. It asks the LLM server (`llama serve`, port `8080`) for 3-5 flowers
-   native to that place, via `/v1/chat/completions`.
-3. It asks the Stable Diffusion server (`sd-server`, port `1234`) to
-   illustrate a bouquet of those flowers, via `/v1/images/generations`.
+   native to that place, and separately for a short terrain/weather
+   description, via `/v1/chat/completions`.
+3. It asks the Stable Diffusion server (`sd-server`, port `1234`) to render
+   a garden at that place, planted with those flowers under that terrain
+   and weather, via `/v1/images/generations`.
 4. The resulting image is displayed in the browser.
 
 ## Prerequisites
@@ -86,5 +88,3 @@ back to (much slower) CPU rendering. Open http://localhost:8501.
 - `sd-server` runs on Vulkan (tested on an AMD Radeon RX 6600 XT), roughly
   10s/iteration and 3-4 minutes per 512x512 image at the default 20 steps.
   RDNA2 has no matrix cores, so this is compute-bound, not a bug.
-- `models/` and `sdcpp-bin/` are git-ignored — they're fetched by
-  `download_models.sh`, not checked in.
