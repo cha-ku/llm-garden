@@ -1,23 +1,35 @@
 # Garden Generator
 
 A tiny Streamlit app that, given a place, asks a local LLM for flowers native
-to that region plus its terrain and weather, then renders a garden scene with
-a local Stable Diffusion server.
+to that region plus its terrain and weather, renders a garden scene with a
+local Stable Diffusion server, and then lets you refine it turn by turn in a
+chat-style conversation.
 
 Everything runs locally: a `llama` server for the LLM and a
-`stable-diffusion.cpp` server for image generation, both served over
-OpenAI-compatible HTTP APIs that `app.py` calls directly.
+`stable-diffusion.cpp` server for image generation, both served over HTTP
+APIs that `app.py` calls directly (OpenAI-compatible for the LLM, WebUI
+(`sdapi`)-compatible for image generation).
 
 ## How it works
 
-1. `app.py` (Streamlit UI) takes a location from the user.
+1. `app.py` (Streamlit chat UI) takes a location from the user.
 2. It asks the LLM server (`llama serve`, port `8080`) for 3-5 flowers
    native to that place, and separately for a short terrain/weather
    description, via `/v1/chat/completions`.
 3. It asks the Stable Diffusion server (`sd-server`, port `1234`) to render
    a garden at that place, planted with those flowers under that terrain
-   and weather, via `/v1/images/generations`.
-4. The resulting image is displayed in the browser.
+   and weather, via `/sdapi/v1/txt2img`.
+4. The resulting image is displayed in the browser. From here, describe a
+   change (e.g. "add a pond") and choose how to apply it:
+   - **Refine** re-renders the same image via `/sdapi/v1/img2img`, reusing
+     the previous image and random seed with `denoising_strength=0.5` so the
+     composition stays largely intact.
+   - **New take** re-renders from scratch via `/sdapi/v1/txt2img` with a
+     fresh random seed, for a different interpretation of the same request.
+
+   Either way, the LLM first folds your instruction into the running image
+   prompt (it sees the full conversation so far), and that updated prompt is
+   what actually drives the next render.
 
 ## Prerequisites
 
